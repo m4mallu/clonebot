@@ -1,0 +1,14 @@
+services:
+  clonebot:
+    build: .
+    env_file: .env
+    environment:
+      CLONEBOT_SESSION_ENV: /app/data/.env
+    volumes:
+      - clone_data:/app/data
+    restart: unless-stopped
+    init: true
+    stdin_open: true
+    tty: true
+volumes:
+  clone_data:

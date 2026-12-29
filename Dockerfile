@@ -1,21 +1,8 @@
-FROM python:latest
-RUN apt update && apt upgrade -y
-RUN apt install git pip curl python3-pip -y
-
-ENV LANG en_US.UTF-8
-ENV LC_ALL en_US.UTF-8
-ENV LANGUAGE en_US:en
-ENV TZ=Asia/Kolkata DEBIAN_FRONTEND=noninteractive
-
-WORKDIR /usr/src/app
-COPY ./requirements.txt .
-RUN chmod 777 /usr/src/app
-
-RUN pip3 install --upgrade pip setuptools wheel
-RUN pip3 install -r requirements.txt
-RUN apt-get -qq purge git && apt-get -y autoremove && apt-get -y autoclean
-
-COPY . .
-RUN chmod 777 /usr/src/app
-
-CMD ["bash", "start.sh"]
+FROM python:3.11-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 clonebot && mkdir /app/data && chown clonebot:clonebot /app/data
+COPY session_store.py interface.py presets.py main.py engine.py rules.py storage.py maintenance.py session.py LICENSE ./
+USER clonebot
+CMD ["python","main.py"]

@@ -1,0 +1,21 @@
+CloneBot v2.0 • Ubuntu
+
+Stop the previous bot before upgrading. To reuse your account and jobs,
+copy .env and data/ into this folder before starting. Do not copy .venv.
+Queued jobs can resume. Sending is always enabled.
+
+Open a terminal in this folder and run
+
+    bash setup.sh
+
+Use your normal Ubuntu account. Setup installs missing dependencies,
+activates .venv, checks TgCrypto and starts CloneBot.
+Supply missing credentials and complete Telegram login locally if prompted.
+Keep credentials, codes, sessions and databases private.
+
+Send /start to the bot. Preview a small range before selecting Run.
+Press Ctrl+C to stop. Use the same command next time.
+Offline verification only: bash setup.sh --check
+
+Personal and bot sessions are saved separately in .env after sign-in.
+Keep this private file out of shared archives and Git.

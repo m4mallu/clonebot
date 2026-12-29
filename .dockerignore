@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!main.py
+!rules.py
+!engine.py
+!storage.py
+!maintenance.py
+!session.py
+!LICENSE
+!presets.py
+!interface.py
+!session_store.py
